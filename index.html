@@ -7,13 +7,64 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@600;700&family=Cairo:wght@400;500;600;700&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/style.css" />
+  <style>
+    :root { --navy:#0f2342; --navy-deep:#09162b; --slate:#4a5b73; --gold:#b8924a; --gold-light:#d6b676; --bg:#f8f9fb; --white:#ffffff; --border:#e2e7ef; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; }
+    body { font-family:'Cairo',sans-serif; background:var(--bg); color:var(--navy); line-height:1.75; }
+    header { position:sticky; top:0; z-index:100; background:rgba(255,255,255,.96); border-bottom:1px solid var(--border); }
+    .nav-wrap { max-width:1140px; margin:0 auto; padding:.9rem 1.5rem; display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+    .brand { display:flex; align-items:center; gap:.85rem; text-decoration:none; color:var(--navy); }
+    .brand-text strong { display:block; font-size:1rem; line-height:1.25; }
+    .brand-text span { display:block; font-size:.78rem; color:var(--slate); }
+    nav { display:flex; align-items:center; gap:1.3rem; }
+    nav a { text-decoration:none; color:var(--navy); font-size:.92rem; font-weight:600; }
+    .lang-toggle { border:1px solid var(--gold); background:transparent; color:var(--navy); padding:.35rem .8rem; border-radius:6px; font-family:'Cairo',sans-serif; font-weight:700; cursor:pointer; }
+    .hero { background:linear-gradient(135deg,var(--navy-deep) 0%,var(--navy) 65%,#1a355e 100%); color:var(--white); padding:4.5rem 1.5rem 4rem; }
+    .hero-grid { max-width:1140px; margin:0 auto; display:grid; grid-template-columns:1.25fr .75fr; gap:2.2rem; align-items:center; }
+    .badge { display:inline-block; border:1px solid rgba(214,182,118,.55); color:var(--gold-light); padding:.28rem .85rem; border-radius:999px; font-size:.82rem; margin-bottom:1rem; }
+    .hero h1 { font-family:'Amiri',serif; font-size:clamp(2rem,4vw,3rem); line-height:1.3; margin-bottom:1rem; }
+    .hero p { color:#dce4f0; margin-bottom:1.6rem; }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:.8rem; }
+    .btn-primary { background:var(--gold); color:var(--navy-deep); text-decoration:none; padding:.75rem 1.4rem; border-radius:8px; font-weight:700; }
+    .btn-outline { border:1px solid rgba(255,255,255,.35); color:var(--white); text-decoration:none; padding:.75rem 1.4rem; border-radius:8px; font-weight:600; }
+    .logo-card { background:rgba(255,255,255,.05); border:1px solid rgba(214,182,118,.35); border-radius:16px; padding:2rem; text-align:center; }
+    .logo-card .caption { margin-top:.8rem; font-size:.85rem; color:var(--gold-light); }
+    section { padding:3.8rem 1.5rem; }
+    .container { max-width:1140px; margin:0 auto; }
+    .section-head { margin-bottom:1.8rem; }
+    .section-head span { color:var(--gold); font-size:.85rem; font-weight:700; display:block; }
+    .section-head h2 { font-family:'Amiri',serif; font-size:2rem; color:var(--navy); }
+    .grid-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:1.3rem; }
+    .pub-list { display:grid; grid-template-columns:repeat(2,1fr); gap:1.3rem; }
+    .card { background:var(--white); border:1px solid var(--border); border-radius:12px; padding:1.5rem; }
+    .card-num { font-family:'Cormorant Garamond',serif; font-size:1.4rem; font-weight:700; color:var(--gold); margin-bottom:.35rem; }
+    .card h3 { font-size:1.1rem; margin-bottom:.5rem; }
+    .card p { font-size:.92rem; color:var(--slate); }
+    .about-box { background:var(--white); border:1px solid var(--border); border-radius:14px; padding:2rem; display:grid; grid-template-columns:1.3fr .7fr; gap:2rem; }
+    .credentials { list-style:none; display:grid; gap:.7rem; }
+    .credentials li { padding:.75rem 1rem; background:var(--bg); border-inline-start:3px solid var(--gold); border-radius:6px; font-size:.9rem; }
+    .contact-card { background:var(--navy); color:var(--white); border-radius:16px; padding:2.2rem; display:grid; grid-template-columns:1.1fr .9fr; gap:2rem; align-items:center; }
+    .contact-card p { color:#d7e0ed; margin-top:.5rem; }
+    form { display:grid; gap:.8rem; }
+    input, textarea { width:100%; padding:.75rem 1rem; border-radius:8px; border:1px solid rgba(255,255,255,.2); background:rgba(255,255,255,.08); color:var(--white); font-family:'Cairo',sans-serif; }
+    button[type="submit"] { background:var(--gold); color:var(--navy-deep); border:none; padding:.8rem; border-radius:8px; font-family:'Cairo',sans-serif; font-weight:700; cursor:pointer; }
+    .form-status { font-size:.86rem; color:var(--gold-light); min-height:1.2rem; }
+    footer { background:var(--navy-deep); color:#b7c4d6; text-align:center; padding:1.4rem; font-size:.85rem; }
+    @media (max-width:900px) { .hero-grid,.about-box,.contact-card,.grid-3,.pub-list { grid-template-columns:1fr; } nav { display:none; } }
+  </style>
 </head>
 <body>
   <header>
     <div class="nav-wrap">
       <a class="brand" href="#top">
-        <img src="assets/logo-sh.svg" alt="شعار SH" width="44" height="44" />
+        <svg width="44" height="44" viewBox="0 0 64 64" fill="none">
+          <rect x="2" y="2" width="60" height="60" rx="12" fill="#0f2342" stroke="#b8924a" stroke-width="1.8"/>
+          <path d="M16 42L28 31L36 37L48 22" stroke="#d6b676" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M42 22H48V28" stroke="#d6b676" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="32" y="26" text-anchor="middle" fill="#ffffff" font-family="Cormorant Garamond, serif" font-size="18" font-weight="700" letter-spacing="1.5">SH</text>
+          <line x1="16" y1="48" x2="48" y2="48" stroke="#b8924a" stroke-width="1.2"/>
+        </svg>
         <div class="brand-text">
           <strong data-i18n="name">الأستاذة صفية حميدان</strong>
           <span data-i18n="bar">محامية بهيئة المحامين بالدار البيضاء</span>
@@ -21,8 +72,8 @@
       </a>
       <nav>
         <a href="#services" data-i18n="nav_services">التخصصات</a>
-        <a href="pages/about.html" data-i18n="nav_about">نبذة مهنية</a>
-        <a href="pages/publications.html" data-i18n="nav_pubs">إصدارات</a>
+        <a href="#about" data-i18n="nav_about">نبذة مهنية</a>
+        <a href="#publications" data-i18n="nav_pubs">إصدارات</a>
         <a href="#contact" data-i18n="nav_contact">تواصل</a>
         <button class="lang-toggle" id="langBtn" type="button">FR</button>
       </nav>
@@ -35,16 +86,20 @@
         <div>
           <span class="badge" data-i18n="badge">قانون الأعمال • الاستثمار • التحكيم</span>
           <h1 data-i18n="hero_title">مواكبة قانونية واقتصادية دقيقة للشركات والمستثمرين</h1>
-          <p data-i18n="hero_desc">
-            ممارسة قانونية مستقلة بالدار البيضاء تُعنى بصياغة العقود التجارية، تأسيس الشركات، هيكلة الاستثمار الأجنبي، قضايا الصرف، والتحكيم التجاري، مع شراكات مهنية مع المكاتب والمؤسسات.
-          </p>
+          <p data-i18n="hero_desc">ممارسة قانونية مستقلة بالدار البيضاء تُعنى بصياغة العقود التجارية، تأسيس الشركات، هيكلة الاستثمار الأجنبي، قضايا الصرف، والتحكيم التجاري.</p>
           <div class="hero-actions">
             <a class="btn-primary" href="#contact" data-i18n="cta_primary">طلب استشارة أو شراكة</a>
             <a class="btn-outline" href="#services" data-i18n="cta_secondary">استعراض التخصصات</a>
           </div>
         </div>
         <div class="logo-card">
-          <img src="assets/logo-sh.svg" alt="شعار الهوية القانونية الاقتصادية SH" />
+          <svg width="140" height="140" viewBox="0 0 64 64" fill="none">
+            <rect x="2" y="2" width="60" height="60" rx="14" fill="#09162b" stroke="#b8924a" stroke-width="1.6"/>
+            <path d="M14 45L27 33L36 39L50 20" stroke="#d6b676" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M43 20H50V27" stroke="#d6b676" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="32" y="27" text-anchor="middle" fill="#ffffff" font-family="Cormorant Garamond, serif" font-size="19" font-weight="700" letter-spacing="2">SH</text>
+            <line x1="15" y1="50" x2="49" y2="50" stroke="#b8924a" stroke-width="1.2"/>
+          </svg>
           <div class="caption">MAÎTRE SAFIA HMIDANE • AVOCATE</div>
         </div>
       </div>
@@ -52,26 +107,11 @@
 
     <section id="services">
       <div class="container">
-        <div class="section-head">
-          <span data-i18n="sec_services_tag">مجالات الممارسة</span>
-          <h2 data-i18n="sec_services_title">التخصصات القانونية والاقتصادية</h2>
-        </div>
+        <div class="section-head"><span data-i18n="sec_services_tag">مجالات الممارسة</span><h2 data-i18n="sec_services_title">التخصصات القانونية والاقتصادية</h2></div>
         <div class="grid-3">
-          <article class="card">
-            <div class="card-num">01</div>
-            <h3 data-i18n="s1_t">قانون الشركات والهيكلة</h3>
-            <p data-i18n="s1_d">تأسيس الشركات، المشاريع المشتركة (Joint Ventures)، إعادة الهيكلة، وحوكمة الشركاء.</p>
-          </article>
-          <article class="card">
-            <div class="card-num">02</div>
-            <h3 data-i18n="s2_t">العقود التجارية والاستثمار</h3>
-            <p data-i18n="s2_d">صياغة ومراجعة العقود، مواكبة التوسع الاستثماري في المغرب، والامتثال التنظيمي والصرفي.</p>
-          </article>
-          <article class="card">
-            <div class="card-num">03</div>
-            <h3 data-i18n="s3_t">المنازعات والتحكيم</h3>
-            <p data-i18n="s3_d">الترافع في النزاعات التجارية، إدارة مساطر التحكيم، والوقاية التعاقدية من المخاطر.</p>
-          </article>
+          <article class="card"><div class="card-num">01</div><h3 data-i18n="s1_t">قانون الشركات والهيكلة</h3><p data-i18n="s1_d">تأسيس الشركات، المشاريع المشتركة، إعادة الهيكلة، وحوكمة الشركاء.</p></article>
+          <article class="card"><div class="card-num">02</div><h3 data-i18n="s2_t">العقود التجارية والاستثمار</h3><p data-i18n="s2_d">صياغة ومراجعة العقود، مواكبة التوسع الاستثماري في المغرب، والامتثال الصرفي.</p></article>
+          <article class="card"><div class="card-num">03</div><h3 data-i18n="s3_t">المنازعات والتحكيم</h3><p data-i18n="s3_d">الترافع في النزاعات التجارية، إدارة مساطر التحكيم، والوقاية التعاقدية.</p></article>
         </div>
       </div>
     </section>
@@ -80,14 +120,8 @@
       <div class="container">
         <div class="about-box">
           <div>
-            <div class="section-head" style="margin-bottom: 1rem;">
-              <span data-i18n="sec_about_tag">المسار المهني</span>
-              <h2 data-i18n="sec_about_title">رؤية تجمع بين الصرامة القانونية والجدوى الاقتصادية</h2>
-            </div>
-            <p style="color: var(--slate);" data-i18n="about_p">
-              تزاول الأستاذة صفية حميدان المحاماة بشكل مستقل منذ 2020 بهيئة المحامين بالدار البيضاء، وتوفر دعماً قانونياً متكاملاً للشركات والمستثمرين، إضافة إلى التعاون المهني مع مكاتب المحاماة الوطنية والدولية.
-            </p>
-            <a class="inline-link" href="pages/about.html" style="display:inline-block;margin-top:0.9rem;color:var(--navy);font-weight:700;border-bottom:1px solid var(--gold);text-decoration:none;">عرض السيرة المهنية الكاملة ←</a>
+            <div class="section-head" style="margin-bottom:.8rem;"><span data-i18n="sec_about_tag">المسار المهني</span><h2 data-i18n="sec_about_title">رؤية تجمع بين الصرامة القانونية والجدوى الاقتصادية</h2></div>
+            <p style="color:var(--slate);" data-i18n="about_p">تزاول الأستاذة صفية حميدان المحاماة بشكل مستقل منذ 2020 بهيئة المحامين بالدار البيضاء، مع شراكات مهنية مع المكاتب والمؤسسات.</p>
           </div>
           <ul class="credentials">
             <li data-i18n="c1">ماستر في منازعات الأعمال — جامعة سيدي محمد بن عبد الله بفاس</li>
@@ -100,23 +134,10 @@
 
     <section id="publications">
       <div class="container">
-        <div class="section-head">
-          <span data-i18n="sec_pub_tag">الأبحاث والمقالات</span>
-          <h2 data-i18n="sec_pub_title">إصدارات مختارة</h2>
-        </div>
+        <div class="section-head"><span data-i18n="sec_pub_tag">الأبحاث والمقالات</span><h2 data-i18n="sec_pub_title">إصدارات مختارة</h2></div>
         <div class="pub-list">
-          <article class="card">
-            <div class="card-num">مجلة المحاكم المغربية</div>
-            <h3 data-i18n="p1_t">آجال الطعن في المقررات التحكيمية والتحول الرقمي للمحامي</h3>
-            <p data-i18n="p1_d">دراسات منشورة في العددين 161 و173 حول ضمانات التحكيم ومستقبل الممارسة القانونية.</p>
-            <a class="inline-link" href="pages/publications.html">تفاصيل الإصدارات ←</a>
-          </article>
-          <article class="card">
-            <div class="card-num">Droit des Affaires</div>
-            <h3 data-i18n="p2_t">Joint Venture au Maroc & Prévention Contractuelle</h3>
-            <p data-i18n="p2_d">تحليلات عملية حول التعاون بين الشركات دون اندماج وهندسة العقود الوقائية.</p>
-            <a class="inline-link" href="pages/publications.html">تفاصيل الإصدارات ←</a>
-          </article>
+          <article class="card"><div class="card-num">مجلة المحاكم المغربية</div><h3 data-i18n="p1_t">العددان 161 و173</h3><p data-i18n="p1_d">آجال الطعن في المقررات التحكيمية والتحول الرقمي للمحامي.</p></article>
+          <article class="card"><div class="card-num">Droit des Affaires</div><h3 data-i18n="p2_t">Joint Venture au Maroc</h3><p data-i18n="p2_d">التعاون بين الشركات دون اندماج والوقاية التعاقدية.</p></article>
         </div>
       </div>
     </section>
@@ -125,14 +146,14 @@
       <div class="container">
         <div class="contact-card">
           <div>
-            <span style="color: var(--gold-light); font-weight: 700; font-size: 0.85rem;" data-i18n="contact_tag">التواصل والشراكات</span>
-            <h2 style="font-family: 'Amiri', serif; font-size: 2rem; margin-top: 0.3rem;" data-i18n="contact_title">لنبدأ مناقشة ملفك</h2>
-            <p data-i18n="contact_desc">الدار البيضاء، المغرب — الاستشارات القانونية، مواكبة الاستثمار، واتفاقيات التعاون بين المكاتب.</p>
+            <span style="color:var(--gold-light);font-weight:700;font-size:.85rem;" data-i18n="contact_tag">التواصل والشراكات</span>
+            <h2 style="font-family:'Amiri',serif;font-size:2rem;margin-top:.3rem;" data-i18n="contact_title">لنبدأ مناقشة ملفك</h2>
+            <p data-i18n="contact_desc">الدار البيضاء، المغرب — استشارات قانونية واتفاقيات تعاون.</p>
           </div>
           <form id="contactForm">
-            <input type="text" id="nameInput" placeholder="الاسم الكامل أو اسم الشركة" required />
-            <input type="email" id="emailInput" placeholder="البريد الإلكتروني المهني" required />
-            <textarea id="msgInput" rows="3" placeholder="ملخص مختصر للموضوع (شركات، عقود، تحكيم، شراكة)" required></textarea>
+            <input type="text" placeholder="الاسم الكامل أو اسم الشركة" required />
+            <input type="email" placeholder="البريد الإلكتروني المهني" required />
+            <textarea rows="3" placeholder="ملخص مختصر للموضوع" required></textarea>
             <button type="submit" data-i18n="send_btn">إرسال الطلب</button>
             <div class="form-status" id="formStatus"></div>
           </form>
@@ -141,10 +162,37 @@
     </section>
   </main>
 
-  <footer>
-    <span data-i18n="footer">© 2026 الأستاذة صفية حميدان — هيئة المحامين بالدار البيضاء. جميع الحقوق محفوظة.</span>
-  </footer>
+  <footer><span data-i18n="footer">© 2026 الأستاذة صفية حميدان — هيئة المحامين بالدار البيضاء.</span></footer>
 
-  <script src="assets/app.js"></script>
+  <script>
+    const fr = {
+      name:'Maître Safia Hmidane', bar:'Avocate — Barreau de Casablanca', nav_services:'Expertises', nav_about:'Parcours', nav_pubs:'Publications', nav_contact:'Contact',
+      badge:'Droit des Affaires • Investissement • Arbitrage', hero_title:'Conseil juridique et économique pour entreprises et investisseurs',
+      hero_desc:'Exercice indépendant à Casablanca dédié aux contrats commerciaux, sociétés, investissements, changes et arbitrage.',
+      cta_primary:'Demander un échange', cta_secondary:'Voir les expertises', sec_services_tag:'Domaines', sec_services_title:'Expertises juridiques et économiques',
+      s1_t:'Sociétés & restructuration', s1_d:'Création, joint-ventures, restructuration et gouvernance.', s2_t:'Contrats & investissement', s2_d:'Rédaction, implantation au Maroc et conformité.', s3_t:'Contentieux & arbitrage', s3_d:'Représentation, arbitrage et prévention.',
+      sec_about_tag:'Parcours', sec_about_title:'Rigueur juridique et pertinence économique', about_p:'Avocate indépendante au Barreau de Casablanca depuis 2020.',
+      c1:'Master Contentieux des Affaires — USMBA Fès', c2:'CAPA (2019)', c3:'Prix de la Meilleure Plaidoirie — Casablanca (2020)',
+      sec_pub_tag:'Publications', sec_pub_title:'Articles sélectionnés', p1_t:'Revue Marocaine des Tribunaux (161 & 173)', p1_d:'Arbitrage et transformation numérique.', p2_t:'Joint Venture au Maroc', p2_d:'Projets communs sans fusion.',
+      contact_tag:'Contact', contact_title:'Discutons de votre dossier', contact_desc:'Casablanca, Maroc.', send_btn:'Envoyer', footer:'© 2026 Maître Safia Hmidane — Barreau de Casablanca.'
+    };
+    const ar = {};
+    document.querySelectorAll('[data-i18n]').forEach(el => ar[el.dataset.i18n] = el.textContent);
+    let lang = 'ar';
+    document.getElementById('langBtn').addEventListener('click', () => {
+      lang = lang === 'ar' ? 'fr' : 'ar';
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      document.getElementById('langBtn').textContent = lang === 'ar' ? 'FR' : 'AR';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        el.textContent = (lang === 'fr' ? fr[el.dataset.i18n] : ar[el.dataset.i18n]) || el.textContent;
+      });
+    });
+    document.getElementById('contactForm').addEventListener('submit', e => {
+      e.preventDefault();
+      document.getElementById('formStatus').textContent = lang === 'ar' ? 'تم تسجيل طلبك محلياً.' : 'Demande enregistrée localement.';
+      e.target.reset();
+    });
+  </script>
 </body>
 </html>
