@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <rect x="4" y="4" width="112" height="112" rx="16" fill="#142437" stroke="#D2B477" stroke-width="2.5"/>
+  <rect x="12" y="12" width="96" height="96" rx="11" fill="none" stroke="#D2B477" stroke-width="0.75" opacity="0.55"/>
+  <text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" fill="#D2B477" font-family="Cormorant Garamond, Georgia, serif" font-size="48" font-weight="600" letter-spacing="2">SH</text>
+</svg>
