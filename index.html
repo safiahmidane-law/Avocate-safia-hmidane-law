@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maître Safia Hmidane — Avocate au Barreau de Casablanca</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body dir="ltr">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <img class="brand-logo" src="assets/logo/sh-monogram.svg" alt="SH Monogram" />
+        <span>
+          <span class="brand-name" data-i18n="brandName">Maître Safia Hmidane</span>
+          <span class="brand-sub" data-i18n="brandSub">Avocate au Barreau de Casablanca</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#profile" data-i18n="navProfile">Profil</a>
+        <a href="#services" data-i18n="navServices">Services</a>
+        <a href="#insights" data-i18n="navInsights">Publications</a>
+        <a href="#tools" data-i18n="navTools">Outils</a>
+        <a href="#consultation" data-i18n="navBooking">Consultation</a>
+        <a href="#contact" data-i18n="navContact">Contact</a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language switcher">
+        <button class="lang-btn active" data-lang="fr" type="button">FR</button>
+        <button class="lang-btn" data-lang="en" type="button">EN</button>
+        <button class="lang-btn" data-lang="ar" type="button">AR</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="hero-role" data-i18n="heroRole">Avocate au Barreau de Casablanca · Conseil juridique &amp; stratégique aux entreprises et investisseurs</p>
+          <h1 data-i18n="heroTitle">Rigueur juridique, clarté stratégique et défense de vos intérêts au Maroc et à l'international.</h1>
+          <p class="hero-lead" data-i18n="heroLead">Accompagnement des sociétés marocaines, entrepreneurs, investisseurs étrangers et cabinets internationaux en droit des affaires, contrats, arbitrage, investissement et restructuration.</p>
+          <div class="btn-row">
+            <a class="btn btn-gold" href="#consultation" data-i18n="btnBook">Demander une consultation</a>
+            <a class="btn btn-outline" href="https://wa.me/212634581423" target="_blank" rel="noopener noreferrer" data-i18n="btnWhatsapp">WhatsApp direct</a>
+            <a class="btn btn-outline" href="mailto:safia.hmidane.law@gmail.com">safia.hmidane.law@gmail.com</a>
+          </div>
+        </div>
+        <aside class="portrait-card">
+          <img id="portrait-preview" src="assets/images/portrait-placeholder.svg" alt="Portrait réservé — Maître Safia Hmidane" />
+          <p class="brand-sub" style="margin:10px 0 6px;" data-i18n="portraitNote">Espace réservé au portrait officiel — aperçu local uniquement.</p>
+          <div class="portrait-actions">
+            <label class="upload-label" for="portrait-upload" data-i18n="uploadPortrait">Charger un portrait local</label>
+            <input id="portrait-upload" type="file" accept="image/*" hidden />
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="profile" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag" data-i18n="profileTag">Profil professionnel</span>
+          <h2 data-i18n="profileTitle">Parcours et qualifications vérifiées</h2>
+          <p data-i18n="profileLead">Pratique juridique bilingue français-arabe inscrite au Barreau de Casablanca.</p>
+        </div>
+        <div class="card">
+          <ul id="credentials-list" class="credential-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag" data-i18n="servicesTag">Expertises</span>
+          <h2 data-i18n="servicesTitle">Services juridiques</h2>
+          <p data-i18n="servicesLead">Dix domaines d'intervention dédiés aux entreprises et investisseurs.</p>
+        </div>
+        <div id="services-grid" class="grid-3"></div>
+      </div>
+    </section>
+
+    <section id="insights" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag" data-i18n="insightsTag">Publications &amp; Méthodologie</span>
+          <h2 data-i18n="insightsTitle">Étude BMCI–Holmarcom, Méthodologie et Valeur économique</h2>
+        </div>
+        <div class="grid-2">
+          <article class="card">
+            <h3 data-i18n="bmciTitle">Étude BMCI–Holmarcom</h3>
+            <p data-i18n="bmciText"></p>
+          </article>
+          <article class="card">
+            <h3 data-i18n="methodTitle">Méthodologie &amp; Valeur du conseil préventif</h3>
+            <p data-i18n="methodText"></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="tools" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag" data-i18n="toolsTag">Outils interactifs</span>
+          <h2 data-i18n="toolsTitle">Calculateur de Risque Juridique &amp; SH Legal Intelligence</h2>
+        </div>
+        <div class="grid-2">
+          <article class="card">
+            <h3 data-i18n="calcTitle">Calculateur de Risque Juridique</h3>
+            <p data-i18n="calcDesc"></p>
+            <form id="risk-calc-form" class="form-grid">
+              <div>
+                <label for="risk-crossborder">Cross-border / Forex</label>
+                <select id="risk-crossborder">
+                  <option value="1">Faible / Low</option>
+                  <option value="2">Moyen / Medium</option>
+                  <option value="3">Élevé / High</option>
+                </select>
+              </div>
+              <div>
+                <label for="risk-contracts">Contract maturity</label>
+                <select id="risk-contracts">
+                  <option value="1">Audited</option>
+                  <option value="2">Draft / Partial</option>
+                  <option value="3">Informal</option>
+                </select>
+              </div>
+              <div style="grid-column: 1 / -1;">
+                <button class="btn btn-navy" type="submit" data-i18n="calcSubmit">Calculer le niveau de risque</button>
+              </div>
+            </form>
+            <div id="risk-calc-result" class="result-box">Score: 4/8 — Maîtrisé / Controlled / مضبوط</div>
+          </article>
+
+          <article class="card">
+            <h3 data-i18n="aiTitle">SH Legal Intelligence (Base éducative)</h3>
+            <p data-i18n="aiDesc"></p>
+            <form id="ai-brief-form" class="form-grid">
+              <div style="grid-column: 1 / -1;">
+                <label for="ai-topic">Topic</label>
+                <select id="ai-topic">
+                  <option value="corporate">Corporate Governance</option>
+                  <option value="forex">Foreign Exchange</option>
+                  <option value="arbitration">Arbitration</option>
+                </select>
+              </div>
+              <div style="grid-column: 1 / -1;">
+                <button class="btn btn-navy" type="submit" data-i18n="aiSubmit">Consulter la fiche</button>
+              </div>
+            </form>
+            <div id="ai-brief-result" class="result-box">Gouvernance &amp; SARL/SA : vérifier les clauses d'agrément, les majorités statutaires et les conventions réglementées.</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="consultation" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag" data-i18n="bookingTag">Workflow de consultation</span>
+          <h2 data-i18n="bookingTitle">Demande de consultation &amp; vérification manuelle</h2>
+          <p data-i18n="bookingLead"></p>
+        </div>
+        <div id="workflow-steps" class="workflow-steps"></div>
+        <form id="consultation-form" class="card form-grid">
+          <div>
+            <label for="client-name">Nom / Company</label>
+            <input id="client-name" type="text" required placeholder="Société / Name" />
+          </div>
+          <div>
+            <label for="client-email">Email</label>
+            <input id="client-email" type="email" required placeholder="name@company.com" />
+          </div>
+          <div>
+            <label for="client-service">Service</label>
+            <select id="client-service">
+              <option>Corporate law &amp; company formation</option>
+              <option>Contracts &amp; negotiations</option>
+              <option>Foreign investment</option>
+              <option>M&amp;A</option>
+              <option>Litigation</option>
+              <option>Arbitration &amp; mediation</option>
+              <option>Legal audits &amp; risk management</option>
+              <option>Corporate restructuring</option>
+              <option>Investing in Morocco</option>
+              <option>International cooperation / Local counsel</option>
+            </select>
+          </div>
+          <div>
+            <label for="client-brief">Non-confidential summary</label>
+            <input id="client-brief" type="text" required placeholder="Brief non-confidentiel" />
+          </div>
+          <div style="grid-column: 1 / -1;">
+            <button class="btn btn-gold" type="submit" data-i18n="bookingSubmit">Soumettre la demande (en attente de revue)</button>
+          </div>
+        </form>
+        <div id="consultation-status" class="notice-banner">
+          Aucun rendez-vous ni paiement n'est confirmé automatiquement.
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag" data-i18n="navContact">Contact</span>
+          <h2>Barreau de Casablanca</h2>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <p><strong>Email:</strong> <a href="mailto:safia.hmidane.law@gmail.com">safia.hmidane.law@gmail.com</a></p>
+            <p><strong>Phone:</strong> <a href="tel:+212634581423">+212 634 581 423</a></p>
+            <p><strong>WhatsApp:</strong> <a href="https://wa.me/212634581423" target="_blank" rel="noopener noreferrer">https://wa.me/212634581423</a></p>
+            <p><strong>LinkedIn:</strong> <a href="https://linkedin.com/in/safiahmidaneavocate" target="_blank" rel="noopener noreferrer">https://linkedin.com/in/safiahmidaneavocate</a></p>
+          </div>
+          <div class="card">
+            <div class="legal-tabs" role="tablist">
+              <button class="tab-btn active" data-tab="notice" type="button">Mentions légales</button>
+              <button class="tab-btn" data-tab="privacy" type="button">Confidentialité</button>
+              <button class="tab-btn" data-tab="terms" type="button">CGU</button>
+              <button class="tab-btn" data-tab="disclaimer" type="button">Avertissement</button>
+            </div>
+            <div id="legal-tab-content"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <a class="whatsapp-float" href="https://wa.me/212634581423" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+    WhatsApp · +212 634 581 423
+  </a>
+
+  <script src="script.js"></script>
+</body>
+</html>
